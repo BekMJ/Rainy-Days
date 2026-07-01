@@ -322,7 +322,7 @@
 
     .row {
       display: grid;
-      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
       gap: 18px;
     }
 
@@ -860,6 +860,274 @@
       font-size: clamp(20px, 3vw, 32px);
     }
 
+    #lake {
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255,255,255,.8) 0 9%, transparent 10%),
+        linear-gradient(#cceff8 0 42%, #b7e1cc 42% 56%, #8ed7ee 56% 100%);
+    }
+
+    .lake-water {
+      position: absolute;
+      left: -5%;
+      right: -5%;
+      bottom: 0;
+      height: 54vh;
+      min-height: 310px;
+      background:
+        radial-gradient(ellipse at 36% 26%, rgba(255,255,255,.42) 0 11%, transparent 12%),
+        repeating-radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.28) 0 3px, transparent 3px 20px),
+        linear-gradient(#a8e8f9, #62c3e2);
+      border-top: 8px solid #6ebfd1;
+      border-radius: 50% 50% 0 0;
+      box-shadow: inset 0 18px rgba(255,255,255,.22);
+    }
+
+    .lake-message {
+      position: absolute;
+      z-index: 10;
+      left: 50%;
+      top: 22px;
+      width: min(880px, calc(100vw - 32px));
+      transform: translateX(-50%);
+      padding: 16px 20px;
+      background: rgba(255, 248, 232, .94);
+      border: 5px solid #6a9db1;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: clamp(17px, 2.5vw, 27px);
+      line-height: 1.35;
+    }
+
+    .lilypad {
+      position: absolute;
+      z-index: 4;
+      width: 96px;
+      height: 54px;
+      background: #8fd28f;
+      border: 5px solid #4b8a62;
+      border-radius: 50%;
+      animation: sway 3.8s ease-in-out infinite;
+    }
+
+    .lilypad:after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      width: 32px;
+      height: 25px;
+      background: #62c3e2;
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    }
+
+    .lilypad.one { left: 12%; bottom: 25vh; }
+    .lilypad.two { left: 42%; bottom: 17vh; animation-delay: -1.2s; transform: scale(.8); }
+    .lilypad.three { right: 13%; bottom: 28vh; animation-delay: -2s; transform: scale(1.05); }
+
+    @keyframes sway {
+      0%, 100% { translate: 0 0; rotate: -2deg; }
+      50% { translate: 10px -5px; rotate: 3deg; }
+    }
+
+    .axolotl {
+      position: absolute;
+      z-index: 6;
+      left: 27%;
+      bottom: 21vh;
+      width: 170px;
+      height: 105px;
+      animation: axFloat 3.4s ease-in-out infinite;
+    }
+
+    .axo-body {
+      position: absolute;
+      left: 26px;
+      top: 30px;
+      width: 112px;
+      height: 58px;
+      background: #ffc6d8;
+      border: 5px solid #a66f84;
+      border-radius: 45px;
+    }
+
+    .axo-face {
+      position: absolute;
+      left: 47px;
+      top: 17px;
+      width: 76px;
+      height: 68px;
+      background: #ffd7e4;
+      border: 5px solid #a66f84;
+      border-radius: 42px;
+    }
+
+    .axo-eye {
+      position: absolute;
+      top: 43px;
+      width: 7px;
+      height: 9px;
+      background: #3b2f3a;
+      border-radius: 50%;
+    }
+
+    .axo-eye.left { left: 70px; }
+    .axo-eye.right { left: 95px; }
+
+    .axo-smile {
+      position: absolute;
+      left: 78px;
+      top: 58px;
+      width: 20px;
+      height: 10px;
+      border-bottom: 3px solid #7d5165;
+      border-radius: 50%;
+    }
+
+    .gill {
+      position: absolute;
+      width: 38px;
+      height: 14px;
+      background: #f499bc;
+      border: 4px solid #a66f84;
+      border-radius: 20px;
+    }
+
+    .gill.l1 { left: 20px; top: 19px; rotate: -28deg; }
+    .gill.l2 { left: 15px; top: 43px; rotate: 5deg; }
+    .gill.l3 { left: 22px; top: 66px; rotate: 30deg; }
+    .gill.r1 { right: 20px; top: 19px; rotate: 28deg; }
+    .gill.r2 { right: 15px; top: 43px; rotate: -5deg; }
+    .gill.r3 { right: 22px; top: 66px; rotate: -30deg; }
+
+    .axo-tail {
+      position: absolute;
+      right: 4px;
+      top: 41px;
+      width: 46px;
+      height: 32px;
+      background: #f7a8c4;
+      border: 5px solid #a66f84;
+      border-radius: 50% 10px 50% 10px;
+      rotate: -8deg;
+    }
+
+    @keyframes axFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .willow {
+      position: absolute;
+      z-index: 7;
+      right: 8%;
+      bottom: 27vh;
+      width: 245px;
+      height: 330px;
+    }
+
+    .willow-trunk {
+      position: absolute;
+      left: 104px;
+      bottom: 0;
+      width: 42px;
+      height: 178px;
+      background: #96715a;
+      border: 5px solid #684e42;
+      border-radius: 24px;
+    }
+
+    .willow-crown {
+      position: absolute;
+      left: 24px;
+      top: 10px;
+      width: 200px;
+      height: 150px;
+      background: #9edb9e;
+      border: 5px solid #5e9b65;
+      border-radius: 50%;
+    }
+
+    .willow-vine {
+      position: absolute;
+      top: 100px;
+      width: 18px;
+      height: 160px;
+      background: #8acb87;
+      border: 4px solid #5e9b65;
+      border-radius: 0 0 20px 20px;
+      animation: willowSway 4.2s ease-in-out infinite;
+    }
+
+    .willow-vine.v1 { left: 38px; height: 150px; }
+    .willow-vine.v2 { left: 76px; height: 186px; animation-delay: -.8s; }
+    .willow-vine.v3 { left: 121px; height: 174px; animation-delay: -1.5s; }
+    .willow-vine.v4 { left: 169px; height: 146px; animation-delay: -2.2s; }
+
+    @keyframes willowSway {
+      0%, 100% { transform: translateX(0) rotate(-1deg); }
+      50% { transform: translateX(8px) rotate(3deg); }
+    }
+
+    .pedestal {
+      position: absolute;
+      z-index: 8;
+      right: 27%;
+      bottom: 16vh;
+      width: 96px;
+      height: 125px;
+    }
+
+    .book {
+      position: absolute;
+      left: 18px;
+      top: 0;
+      width: 62px;
+      height: 45px;
+      background: #6cb7f2;
+      border: 5px solid #416f96;
+      border-radius: 8px 14px 10px 8px;
+      box-shadow: inset -10px 0 rgba(255,255,255,.18);
+      transform: rotate(-4deg);
+    }
+
+    .book:after {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 3px;
+      width: 4px;
+      height: 34px;
+      background: #416f96;
+      border-radius: 4px;
+    }
+
+    .pedestal-top,
+    .pedestal-base {
+      position: absolute;
+      left: 0;
+      width: 96px;
+      height: 24px;
+      background: #fff7ed;
+      border: 5px solid #9b8a78;
+      border-radius: 8px;
+    }
+
+    .pedestal-top { top: 42px; }
+    .pedestal-base { bottom: 0; }
+
+    .pedestal-column {
+      position: absolute;
+      left: 24px;
+      top: 62px;
+      width: 48px;
+      height: 48px;
+      background: #f0e9df;
+      border-left: 5px solid #9b8a78;
+      border-right: 5px solid #9b8a78;
+    }
+
     svg { overflow: visible; filter: drop-shadow(0 8px 0 rgba(79, 61, 55, .12)); }
 
     @media (max-width: 720px) {
@@ -872,6 +1140,10 @@
       .house { left: 70%; transform: translateX(-50%) scale(.82); transform-origin: bottom center; }
       .dialogue { bottom: 16px; font-size: 15px; }
       .field-ui { left: 50%; transform: translateX(-50%); }
+      .axolotl { left: 8%; bottom: 22vh; transform: scale(.82); }
+      .willow { right: -8%; transform: scale(.72); transform-origin: bottom right; }
+      .pedestal { right: 29%; bottom: 15vh; transform: scale(.82); }
+      .lake-message { font-size: 15px; }
     }
   </style>
 </head>
@@ -904,7 +1176,6 @@
       <div class="panel"><h1 id="chooseHeading">First, choose your character</h1><div class="row">
         <button class="card" data-character="bird"><div data-sprite="bird"></div><span class="label" id="birdLabel">Bird</span></button>
         <button class="card" data-character="frog"><div data-sprite="frog"></div><span class="label" id="frogLabel">Frog</span></button>
-        <button class="card" data-character="fox"><div data-sprite="fox"></div><span class="label" id="foxLabel">Fox</span></button>
         <button class="card" data-character="cat"><div data-sprite="cat"></div><span class="label" id="catLabel">Cat</span></button>
       </div></div>
     </section>
@@ -955,6 +1226,27 @@
       <div class="player" id="endPlayer"></div><div class="tsuki" id="endTsuki"></div>
       <div class="dialogue" id="endDialogue"><strong>Tsuki</strong>Great job! Now, we have enough grain for the harvest. Good luck on your journey to the second map!<br><button class="small" id="playAgain">Play again</button></div>
     </section>
+
+    <section id="lake" class="screen">
+      <div class="lake-message">you are now in the land of the blue,where the days are never-ending,and the calm,is never disrupted,next,you go to a weeping willow tree and see a white pedestal with a small blue book on there</div>
+      <div class="lake-water"></div>
+      <div class="lilypad one"></div>
+      <div class="lilypad two"></div>
+      <div class="lilypad three"></div>
+      <div class="axolotl" aria-label="Cute axolotl in the lake">
+        <i class="gill l1"></i><i class="gill l2"></i><i class="gill l3"></i>
+        <i class="gill r1"></i><i class="gill r2"></i><i class="gill r3"></i>
+        <i class="axo-tail"></i><i class="axo-body"></i><i class="axo-face"></i>
+        <i class="axo-eye left"></i><i class="axo-eye right"></i><i class="axo-smile"></i>
+      </div>
+      <div class="willow" aria-label="Weeping willow tree">
+        <i class="willow-trunk"></i><i class="willow-crown"></i>
+        <i class="willow-vine v1"></i><i class="willow-vine v2"></i><i class="willow-vine v3"></i><i class="willow-vine v4"></i>
+      </div>
+      <div class="pedestal" aria-label="White pedestal with a small blue book">
+        <i class="book"></i><i class="pedestal-top"></i><i class="pedestal-column"></i><i class="pedestal-base"></i>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -980,10 +1272,10 @@
     const words = {
       en: {
         settings: "Settings", done: "Done", language: "Language", volume: "Nocturne Op. 9 No. 2 volume",
-        start: "Start", choose: "First, choose your character", bird: "Bird", frog: "Frog", fox: "Fox", cat: "Cat",
-        moon: "Moon on the cheek", bag: "Messenger's bag", foxTitle: "Fox fur color", catTitle: "Cat fur color",
-        foxPrompt: "Choose which color you want for the fox's fur", catPrompt: "Choose which color you want for the cat's fur",
-        lightOrange: "Light Orange", pastelRed: "Pastel Red", black: "Black", lightBrown: "Light Brown", lightGray: "Light Gray",
+        start: "Start", choose: "First, choose your character", bird: "Bird", frog: "Frog", cat: "Cat",
+        moon: "Moon on the cheek", bag: "Messenger's bag", catTitle: "Cat fur color",
+        catPrompt: "Choose which color you want for the cat's fur",
+        black: "Black", lightBrown: "Light Brown", lightGray: "Light Gray",
         up: "Up", down: "Down", left: "Left", right: "Right",
         tsukiHello: "Hello! My name is Tsuki! Can you help me with this year's harvest?",
         askHarvest: "Ok but what's a harvest and how do I help?",
@@ -994,15 +1286,16 @@
         leaveCastle: "Go outside",
         lastGrain: "The last bundle of grain glows warmly. The forest path calls you home.",
         final: "You now have the ability to go to the second map, the castle, and the wheat farm.",
-        endTsuki: "Great job! Now, we have enough grain for the harvest. Good luck on your journey to the second map!",
+        endTsuki: "Great job! Now, we have enough grain for the harvest. You unlocked the third map!",
+        goLake: "Go to the blue lake",
         playAgain: "Play again", system: "System", you: "You"
       },
       es: {
         settings: "Ajustes", done: "Listo", language: "Idioma", volume: "Volumen de Nocturno Op. 9 No. 2",
-        start: "Empezar", choose: "Primero, elige tu personaje", bird: "Ave", frog: "Rana", fox: "Zorro", cat: "Gato",
-        moon: "Luna en la mejilla", bag: "Bolsa de mensajero", foxTitle: "Color del zorro", catTitle: "Color del gato",
-        foxPrompt: "Elige el color que quieres para el pelaje del zorro", catPrompt: "Elige el color que quieres para el pelaje del gato",
-        lightOrange: "Naranja claro", pastelRed: "Rojo pastel", black: "Negro", lightBrown: "Marron claro", lightGray: "Gris claro",
+        start: "Empezar", choose: "Primero, elige tu personaje", bird: "Ave", frog: "Rana", cat: "Gato",
+        moon: "Luna en la mejilla", bag: "Bolsa de mensajero", catTitle: "Color del gato",
+        catPrompt: "Elige el color que quieres para el pelaje del gato",
+        black: "Negro", lightBrown: "Marron claro", lightGray: "Gris claro",
         up: "Arriba", down: "Abajo", left: "Izquierda", right: "Derecha",
         tsukiHello: "Hola! Me llamo Tsuki! Puedes ayudarme con la cosecha de este ano?",
         askHarvest: "Bueno, pero que es una cosecha y como ayudo?",
@@ -1012,15 +1305,16 @@
         fieldInstructions: "Camina por los campos de trigo para recoger grano para la cosecha.", grain: "Grano reunido", leaveCastle: "Salir",
         lastGrain: "El ultimo manojo de grano brilla con calidez. El sendero del bosque te llama a casa.",
         final: "Ahora tienes la habilidad de ir al segundo mapa, el castillo y la granja de trigo.",
-        endTsuki: "Gran trabajo! Ahora tenemos suficiente grano para la cosecha. Buena suerte en tu viaje al segundo mapa!",
+        endTsuki: "Gran trabajo! Ahora tenemos suficiente grano para la cosecha. Desbloqueaste el tercer mapa!",
+        goLake: "Ir al lago azul",
         playAgain: "Jugar de nuevo", system: "Sistema", you: "Tu"
       },
       fr: {
         settings: "Reglages", done: "Termine", language: "Langue", volume: "Volume du Nocturne Op. 9 No. 2",
-        start: "Demarrer", choose: "D'abord, choisis ton personnage", bird: "Oiseau", frog: "Grenouille", fox: "Renard", cat: "Chat",
-        moon: "Lune sur la joue", bag: "Sac de messager", foxTitle: "Couleur du renard", catTitle: "Couleur du chat",
-        foxPrompt: "Choisis la couleur que tu veux pour la fourrure du renard", catPrompt: "Choisis la couleur que tu veux pour la fourrure du chat",
-        lightOrange: "Orange clair", pastelRed: "Rouge pastel", black: "Noir", lightBrown: "Brun clair", lightGray: "Gris clair",
+        start: "Demarrer", choose: "D'abord, choisis ton personnage", bird: "Oiseau", frog: "Grenouille", cat: "Chat",
+        moon: "Lune sur la joue", bag: "Sac de messager", catTitle: "Couleur du chat",
+        catPrompt: "Choisis la couleur que tu veux pour la fourrure du chat",
+        black: "Noir", lightBrown: "Brun clair", lightGray: "Gris clair",
         up: "Haut", down: "Bas", left: "Gauche", right: "Droite",
         tsukiHello: "Bonjour! Je m'appelle Tsuki! Peux-tu m'aider avec la recolte de cette annee?",
         askHarvest: "D'accord, mais c'est quoi une recolte et comment j'aide?",
@@ -1030,7 +1324,8 @@
         fieldInstructions: "Marche dans les champs de ble pour ramasser du grain pour la recolte.", grain: "Grain ramasse", leaveCastle: "Sortir",
         lastGrain: "La derniere gerbe de grain brille doucement. Le chemin de la foret te rappelle chez toi.",
         final: "Tu peux maintenant aller vers la deuxieme carte, le chateau et la ferme de ble.",
-        endTsuki: "Beau travail! Maintenant, nous avons assez de grain pour la recolte. Bonne chance pour ton voyage vers la deuxieme carte!",
+        endTsuki: "Beau travail! Maintenant, nous avons assez de grain pour la recolte. Tu as debloque la troisieme carte!",
+        goLake: "Aller au lac bleu",
         playAgain: "Rejouer", system: "Systeme", you: "Toi"
       }
     };
@@ -1044,9 +1339,7 @@
       const bag = o.bag ? `<path d="M78 76h32v27H78z" fill="#9b7358" stroke="#5d4539" stroke-width="5"/><path d="M78 78c9-20 28-20 36 0" fill="none" stroke="#5d4539" stroke-width="4"/>` : "";
       const moon = o.moon ? `<path d="M43 52c8 8 16 2 18-6-8 5-16 2-18-7-6 4-6 9 0 13z" fill="#f5dd76" stroke="#7e6a5e" stroke-width="2"/>` : "";
       if (type === "bird") return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="62" rx="38" ry="31" fill="#9ed4ee" stroke="#566f78" stroke-width="5"/><path d="M28 59c-18 7-23 22-13 30 16-2 29-10 42-27z" fill="#83bfde" stroke="#566f78" stroke-width="5"/><path d="M54 31l16-22 9 27z" fill="#71abd2" stroke="#566f78" stroke-width="5"/><circle cx="75" cy="54" r="5" fill="#222"/><path d="M91 61l20 8-20 8z" fill="#f2be63" stroke="#7b6030" stroke-width="4"/><path d="M51 90l-6 15M70 91l5 15" stroke="#6f6042" stroke-width="5" stroke-linecap="round"/></svg>`;
-      if (type === "frog") return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="70" rx="43" ry="31" fill="#9bd878" stroke="#557b4b" stroke-width="5"/><circle cx="38" cy="44" r="18" fill="#9bd878" stroke="#557b4b" stroke-width="5"/><circle cx="82" cy="44" r="18" fill="#9bd878" stroke="#557b4b" stroke-width="5"/><circle cx="38" cy="42" r="7" fill="#222"/><circle cx="82" cy="42" r="7" fill="#222"/><path d="M42 76c13 13 28 13 42 0" fill="none" stroke="#557b4b" stroke-width="5" stroke-linecap="round"/><ellipse cx="35" cy="96" rx="21" ry="9" fill="#83c665" stroke="#557b4b" stroke-width="4"/><ellipse cx="85" cy="96" rx="21" ry="9" fill="#83c665" stroke="#557b4b" stroke-width="4"/></svg>`;
-      if (type === "fox") return `<svg viewBox="0 0 120 120" aria-label="Super kawaii fluffy fox"><path d="M73 83c25 5 40-9 38-30-8 14-23 17-39 12z" fill="${c}" stroke="#6b4e43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 56c-6 10-17 14-29 10 8 8 22 8 32-1" fill="none" stroke="#fff8ef" stroke-width="10" stroke-linecap="round"/><ellipse cx="61" cy="84" rx="24" ry="22" fill="${c}" stroke="#6b4e43" stroke-width="5"/><path d="M49 80c5 18 20 18 25 0-8 5-17 5-25 0z" fill="#fff8ef"/><ellipse cx="48" cy="101" rx="10" ry="7" fill="#fff8ef" stroke="#6b4e43" stroke-width="4"/><ellipse cx="75" cy="101" rx="10" ry="7" fill="#fff8ef" stroke="#6b4e43" stroke-width="4"/><path d="M30 55 24 20 51 42z" fill="${c}" stroke="#6b4e43" stroke-width="5" stroke-linejoin="round"/><path d="M90 55 96 20 69 42z" fill="${c}" stroke="#6b4e43" stroke-width="5" stroke-linejoin="round"/><path d="M34 47c-7 13-3 33 11 42 10 7 22 7 32 0 14-9 18-29 10-42-10-17-43-17-53 0z" fill="${c}" stroke="#6b4e43" stroke-width="5"/><path d="M37 59c7 22 39 22 46 0-9 7-15 9-23 9s-14-2-23-9z" fill="#fff8ef" stroke="#6b4e43" stroke-width="3" stroke-linejoin="round"/><path d="M48 42c6-5 18-6 25 0" fill="none" stroke="#fff1dd" stroke-width="5" stroke-linecap="round"/><ellipse cx="47" cy="60" rx="7" ry="9" fill="#2d2529"/><ellipse cx="73" cy="60" rx="7" ry="9" fill="#2d2529"/><circle cx="50" cy="56" r="3" fill="#fff"/><circle cx="76" cy="56" r="3" fill="#fff"/><path d="M42 51h8M70 51h8" stroke="#6b4e43" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="70" r="5" fill="#f6a8b1" opacity=".75"/><circle cx="81" cy="70" r="5" fill="#f6a8b1" opacity=".75"/><path d="M60 69l7 6H53z" fill="#47353c"/><path d="M51 80c5 4 13 4 18 0" fill="none" stroke="#6b4e43" stroke-width="3" stroke-linecap="round"/><path d="M35 29l9 11M85 29l-9 11" stroke="#fff8ef" stroke-width="5" stroke-linecap="round"/></svg>`;
-      return `<svg viewBox="0 0 120 120" aria-label="Kawaii fluffy cat"><path d="M25 58L20 24l28 19z" fill="${c}" stroke="#6b5d58" stroke-width="5" stroke-linejoin="round"/><path d="M95 58l5-34-28 19z" fill="${c}" stroke="#6b5d58" stroke-width="5" stroke-linejoin="round"/><path d="M33 50c-8 13-5 32 9 42 12 9 29 9 41 0 14-10 17-29 9-42-10-18-49-18-59 0z" fill="${c}" stroke="#6b5d58" stroke-width="5"/><path d="M40 76c9 18 31 18 40 0-11 6-29 6-40 0z" fill="#fff8f0" opacity=".88"/><ellipse cx="47" cy="60" rx="8" ry="10" fill="${eye}"/><ellipse cx="73" cy="60" rx="8" ry="10" fill="${eye}"/><circle cx="50" cy="56" r="3" fill="${c === "black" ? "#dff8ff" : "#fff"}"/><circle cx="76" cy="56" r="3" fill="${c === "black" ? "#dff8ff" : "#fff"}"/><circle cx="38" cy="69" r="5" fill="#f1a0aa" opacity=".75"/><circle cx="82" cy="69" r="5" fill="#f1a0aa" opacity=".75"/><path d="M60 68l7 6H53z" fill="#d68b94"/><path d="M50 80c6 5 14 5 20 0" fill="none" stroke="#70616b" stroke-width="3" stroke-linecap="round"/><path d="M31 61h-17M33 70H16M87 61h17M85 70h17" stroke="#70616b" stroke-width="3" stroke-linecap="round"/><path d="M91 78c29 2 28 33 2 29-9-1-11-10-3-14 10-4 14 4 6 9" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/><path d="M91 78c29 2 28 33 2 29-9-1-11-10-3-14 10-4 14 4 6 9" fill="none" stroke="#6b5d58" stroke-width="4" stroke-linecap="round"/><ellipse cx="45" cy="96" rx="11" ry="8" fill="#fff8f0" stroke="#6b5d58" stroke-width="4"/><ellipse cx="75" cy="96" rx="11" ry="8" fill="#fff8f0" stroke="#6b5d58" stroke-width="4"/>${moon}${bag}</svg>`;
+      if (type === "frog") return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="70" rx="43" ry="31" fill="#9bd878" stroke="#557b4b" stroke-width="5"/><circle cx="38" cy="44" r="18" fill="#9bd878" stroke="#557b4b" stroke-width="5"/><circle cx="82" cy="44" r="18" fill="#9bd878" stroke="#557b4b" stroke-width="5"/><circle cx="38" cy="42" r="7" fill="#222"/><circle cx="82" cy="42" r="7" fill="#222"/><path d="M42 76c13 13 28 13 42 0" fill="none" stroke="#557b4b" stroke-width="5" stroke-linecap="round"/><ellipse cx="35" cy="96" rx="21" ry="9" fill="#83c665" stroke="#557b4b" stroke-width="4"/><ellipse cx="85" cy="96" rx="21" ry="9" fill="#83c665" stroke="#557b4b" stroke-width="4"/></svg>`;      return `<svg viewBox="0 0 120 120" aria-label="Kawaii fluffy cat"><path d="M25 58L20 24l28 19z" fill="${c}" stroke="#6b5d58" stroke-width="5" stroke-linejoin="round"/><path d="M95 58l5-34-28 19z" fill="${c}" stroke="#6b5d58" stroke-width="5" stroke-linejoin="round"/><path d="M33 50c-8 13-5 32 9 42 12 9 29 9 41 0 14-10 17-29 9-42-10-18-49-18-59 0z" fill="${c}" stroke="#6b5d58" stroke-width="5"/><path d="M40 76c9 18 31 18 40 0-11 6-29 6-40 0z" fill="#fff8f0" opacity=".88"/><ellipse cx="47" cy="60" rx="8" ry="10" fill="${eye}"/><ellipse cx="73" cy="60" rx="8" ry="10" fill="${eye}"/><circle cx="50" cy="56" r="3" fill="${c === "black" ? "#dff8ff" : "#fff"}"/><circle cx="76" cy="56" r="3" fill="${c === "black" ? "#dff8ff" : "#fff"}"/><circle cx="38" cy="69" r="5" fill="#f1a0aa" opacity=".75"/><circle cx="82" cy="69" r="5" fill="#f1a0aa" opacity=".75"/><path d="M60 68l7 6H53z" fill="#d68b94"/><path d="M50 80c6 5 14 5 20 0" fill="none" stroke="#70616b" stroke-width="3" stroke-linecap="round"/><path d="M31 61h-17M33 70H16M87 61h17M85 70h17" stroke="#70616b" stroke-width="3" stroke-linecap="round"/><path d="M91 78c29 2 28 33 2 29-9-1-11-10-3-14 10-4 14 4 6 9" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/><path d="M91 78c29 2 28 33 2 29-9-1-11-10-3-14 10-4 14 4 6 9" fill="none" stroke="#6b5d58" stroke-width="4" stroke-linecap="round"/><ellipse cx="45" cy="96" rx="11" ry="8" fill="#fff8f0" stroke="#6b5d58" stroke-width="4"/><ellipse cx="75" cy="96" rx="11" ry="8" fill="#fff8f0" stroke="#6b5d58" stroke-width="4"/>${moon}${bag}</svg>`;
     }
 
     function currentSprite() { return sprite(state.character, { color: state.color, moon: state.moon, bag: state.bag }); }
@@ -1067,7 +1360,6 @@
       setText("chooseHeading", t("choose"));
       setText("birdLabel", t("bird"));
       setText("frogLabel", t("frog"));
-      setText("foxLabel", t("fox"));
       setText("catLabel", t("cat"));
       setText("moonLabel", t("moon"));
       setText("bagLabel", t("bag"));
@@ -1081,7 +1373,7 @@
       if (document.getElementById("fields").classList.contains("active")) renderField();
       if (document.getElementById("ending").classList.contains("active")) renderEndDialogue();
     }
-    document.querySelectorAll("[data-sprite]").forEach(slot => slot.innerHTML = sprite(slot.dataset.sprite, { color: slot.dataset.sprite === "fox" ? "#ffc58f" : "white" }));
+    document.querySelectorAll("[data-sprite]").forEach(slot => slot.innerHTML = sprite(slot.dataset.sprite, { color: "white" }));
 
     function createRain(id, count) {
       const layer = document.getElementById(id);
@@ -1283,19 +1575,26 @@
     }
 
     function renderEndDialogue() {
-      document.getElementById("endDialogue").innerHTML = `<strong>Tsuki</strong>${t("endTsuki")}<br><button class="small" id="playAgain">${t("playAgain")}</button>`;
+      document.getElementById("endDialogue").innerHTML = `<strong>Tsuki</strong>${t("endTsuki")}<br><button class="small" id="goLake">${t("goLake")}</button><br><button class="small" id="playAgain">${t("playAgain")}</button>`;
+      document.getElementById("goLake").onclick = startLakeMap;
       document.getElementById("playAgain").onclick = () => { stopAudio(); showScreen("start"); };
+    }
+
+    function startLakeMap() {
+      stopRainSound();
+      startEndMusic();
+      showScreen("lake");
     }
 
     function openCustomize(kind) {
       state.character = kind; showScreen("customize");
       const preview = document.getElementById("customPreview"), options = document.getElementById("customOptions"), toggles = document.getElementById("catToggles");
-      document.getElementById("customTitle").textContent = kind === "fox" ? t("foxTitle") : t("catTitle");
-      document.getElementById("customPrompt").textContent = kind === "fox" ? t("foxPrompt") : t("catPrompt");
-      toggles.hidden = kind !== "cat";
-      state.color = kind === "fox" ? "#ffc58f" : "white";
+      document.getElementById("customTitle").textContent = t("catTitle");
+      document.getElementById("customPrompt").textContent = t("catPrompt");
+      toggles.hidden = false;
+      state.color = "white";
       preview.innerHTML = sprite(kind, { color: state.color, moon: state.moon, bag: state.bag });
-      const choices = kind === "fox" ? [[t("lightOrange"),"#ffc58f"],[t("pastelRed"),"#ffb4b8"]] : [[t("black"),"black"],[t("lightBrown"),"#caa071"],[t("lightGray"),"#cfd0d4"]];
+      const choices = [[t("black"),"black"],[t("lightBrown"),"#caa071"],[t("lightGray"),"#cfd0d4"]];
       options.innerHTML = "";
       choices.forEach(([label, color]) => {
         const b = document.createElement("button");
@@ -1331,7 +1630,7 @@
       state.character = c; state.moon = false; state.bag = false;
       if (c === "frog") { state.color = "#9bd878"; startWoodlands(); }
       else if (c === "bird") { state.color = "#9ed4ee"; startWoodlands(); }
-      else openCustomize(c);
+      else if (c === "cat") openCustomize(c);
     });
     document.getElementById("moonToggle").onchange = e => { state.moon = e.target.checked; document.getElementById("customPreview").innerHTML = sprite("cat", { color: state.color, moon: state.moon, bag: state.bag }); };
     document.getElementById("bagToggle").onchange = e => { state.bag = e.target.checked; document.getElementById("customPreview").innerHTML = sprite("cat", { color: state.color, moon: state.moon, bag: state.bag }); };
@@ -1350,3 +1649,4 @@
   </script>
 </body>
 </html>
+
